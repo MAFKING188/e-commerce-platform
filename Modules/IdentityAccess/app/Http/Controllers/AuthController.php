@@ -118,7 +118,7 @@ class AuthController extends Controller
         Auth::login($user, $remember);
         $request->session()->regenerate();
 
-        return redirect()->intended('/');
+        return redirect()->intended($this->defaultRedirectFor($user));
     }
 
     /* API LOGIN — mirrors web gates: active status + verified email required */
@@ -198,7 +198,7 @@ class AuthController extends Controller
         Auth::login($user);
         $request->session()->regenerate();
 
-        return redirect('/')->with('status', 'Email verified. Welcome to the Collection!');
+        return redirect($this->defaultRedirectFor($user))->with('status', 'Email verified. Welcome to the Collection!');
     }
 
     public function resendVerifyEmail()
@@ -213,5 +213,17 @@ class AuthController extends Controller
         \Modules\IdentityAccess\Services\OtpService::send($user);
 
         return back()->with('status', 'A new verification code was sent to your email.');
+    }
+
+    /**
+     * Where to send a user after login based on their role.
+     */
+    private function defaultRedirectFor(User $user): string
+    {
+        return match ($user->role) {
+            'admin'   => route('admin.dashboard'),
+            'partner' => route('partner.dashboard'),
+            default   => route('shop'),
+        };
     }
 }

@@ -63,7 +63,13 @@ class TwoFactorController extends Controller
         $request->session()->regenerate();
         Log::info('auth.2fa_challenge', ['user' => $user->id, 'method' => 'email']);
 
-        return redirect()->intended('/');
+        $destination = match ($user->role) {
+            'admin'   => route('admin.dashboard'),
+            'partner' => route('partner.dashboard'),
+            default   => route('shop'),
+        };
+
+        return redirect()->intended($destination);
     }
 
     public function resend(Request $request)

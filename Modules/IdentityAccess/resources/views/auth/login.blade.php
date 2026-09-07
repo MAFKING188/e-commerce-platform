@@ -31,7 +31,7 @@
         @include('identityaccess::partials.auth-google')
 
         <p class="switch-auth">
-            Don't have an account? <a href="{{ url('/signup') }}">Create one</a>
+            Don't have an account? <a href="{{ route('join') }}">Join SmartShop</a>
         </p>
     </div>
 </div>

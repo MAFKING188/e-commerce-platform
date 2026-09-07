@@ -83,6 +83,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 <span>@money($total)</span>
             </div>
 
+            @auth
             <!-- Payment Method Selection -->
             <div class="payment-methods">
                 <h3>Payment Method</h3>
@@ -185,11 +186,22 @@ document.addEventListener('DOMContentLoaded', function() {
             </script>
             @endif
 
+            @else
+            <div style="background: var(--brand-accent-soft); border: 1px solid var(--brand-accent); border-radius: 12px; padding: 1.25rem; margin-top: 1rem; text-align: center;">
+                <p style="font-weight: 700; color: var(--brand-accent); margin-bottom: 0.75rem;">Sign in to complete your purchase</p>
+                <a href="{{ route('login') }}" class="btn btn-primary" style="width: 100%;">Sign In</a>
+                <p style="margin-top: 0.75rem; font-size: 0.85rem; color: var(--text-400);">
+                    New here? <a href="{{ route('join') }}" style="color: var(--brand-accent); font-weight: 600;">Create an account</a>
+                </p>
+            </div>
+            @endauth
+
             <p class="checkout-secure-note">
                 SSL-secured payment · Full refund if your piece does not arrive as described
             </p>
         </div>
 
+        @auth
         <form method="POST" action="{{ route('orders.store') }}" id="checkout-form">
         @csrf
         <input type="hidden" name="payment_method" id="hidden-payment-method" value="{{ old('payment_method', 'paypal') }}">
@@ -275,6 +287,7 @@ document.addEventListener('DOMContentLoaded', function() {
             @if (session('stepup.pending') || $errors->has('code')) Confirm & Place Order @else Confirm & Checkout @endif
         </button>
     </form>
+    @endauth
 @else
     <div class="empty-state">
         <h2>Your bag is empty</h2>

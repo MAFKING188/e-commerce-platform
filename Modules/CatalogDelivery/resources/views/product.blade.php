@@ -26,7 +26,9 @@
     <div class="product-info">
         <span class="product-category">{{ $product->category->name ?? 'Collection' }}</span>
         @if($product->partners->isNotEmpty())
-            <span class="product-partner">By {{ $product->partners->first()->name }}</span>
+            <a href="{{ url('/artisan-profile/' . $product->partners->first()->id) }}" class="product-partner-link">
+                By {{ $product->partners->first()->name }}
+            </a>
         @endif
         @if($product->color)
             <span class="product-color">Color: {{ $product->color }}</span>
@@ -47,6 +49,21 @@
         <div class="description-box">
             <h3 class="product-desc-title">Description</h3>
             <p>{{ $product->description }}</p>
+        </div>
+
+        <div class="product-trust-signals">
+            <div class="trust-signal">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+                <span>Free shipping on orders over $100</span>
+            </div>
+            <div class="trust-signal">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                <span>Ships within 2-5 business days</span>
+            </div>
+            <div class="trust-signal">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                <span>30-day return guarantee</span>
+            </div>
         </div>
 
         @if($product->stock > 0)

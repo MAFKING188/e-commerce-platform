@@ -46,8 +46,8 @@
             <div class="form-group">
                 <label class="form-label">Account Type</label>
                 <select name="role" class="form-input" required>
-                    <option value="user">Private Member (Instant Access)</option>
-                    <option value="partner">Artisan — Sell Your Work (Reviewed Before Activation)</option>
+                    <option value="user" {{ request('role') === 'user' ? 'selected' : '' }}>Private Member (Instant Access)</option>
+                    <option value="partner" {{ request('role') === 'partner' ? 'selected' : '' }}>Artisan — Sell Your Work (Reviewed Before Activation)</option>
                 </select>
             </div>
 
@@ -62,7 +62,7 @@
         @include('identityaccess::partials.auth-google')
 
         <p class="switch-auth">
-            Already a member? <a href="{{ url('/login') }}">Sign in here</a>
+            Already a member? <a href="{{ route('login') }}">Sign in here</a>
         </p>
     </div>
 </div>

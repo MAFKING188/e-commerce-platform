@@ -16,6 +16,10 @@
                 <h4>Client Support</h4>
                 <p>+212 (0) 6 24 54 84 29</p>
             </div>
+            <div class="method-item">
+                <h4>Response Time</h4>
+                <p>Within 24 hours on business days</p>
+            </div>
         </div>
     </div>
 
@@ -54,5 +58,35 @@
         </form>
     </div>
 </div>
+
+<section class="faq-section">
+    <h2>Frequently Asked Questions</h2>
+    <div class="faq-grid">
+        <div class="faq-item">
+            <h4>How do I track my order?</h4>
+            <p>Once your order ships, you'll receive a tracking link via email. You can also view order status in your account dashboard under Order History.</p>
+        </div>
+        <div class="faq-item">
+            <h4>What is your return policy?</h4>
+            <p>We offer a 30-day return guarantee. If your piece doesn't match the description, contact us for a full refund or replacement.</p>
+        </div>
+        <div class="faq-item">
+            <h4>How do I become a seller on SmartShop?</h4>
+            <p>Visit our <a href="{{ route('join') }}">Join page</a> and select "Apply to Sell." Your account will be reviewed before activation.</p>
+        </div>
+        <div class="faq-item">
+            <h4>What payment methods do you accept?</h4>
+            <p>We accept PayPal and direct bank transfers. All payments are processed securely.</p>
+        </div>
+        <div class="faq-item">
+            <h4>How long does shipping take?</h4>
+            <p>Most orders ship within 2-5 business days. Delivery times vary by location, typically 5-14 business days.</p>
+        </div>
+        <div class="faq-item">
+            <h4>Can I contact a seller directly?</h4>
+            <p>Yes! Each product page shows the artisan's name. You can visit their storefront or reach out through our support team.</p>
+        </div>
+    </div>
+</section>
 
 </x-app-layout>

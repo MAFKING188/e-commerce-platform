@@ -485,6 +485,45 @@
     letter-spacing: 0.05em;
 }
 
+.product-partner-link {
+    display: inline-block;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--text-600);
+    text-decoration: none;
+    padding: 0.25rem 0.75rem;
+    background: var(--surface-300);
+    border-radius: 2rem;
+    transition: all 0.2s ease;
+}
+.product-partner-link:hover {
+    color: var(--brand-accent);
+    background: var(--brand-accent-soft);
+}
+
+.product-trust-signals {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    margin: 1rem 0;
+    padding: 1rem;
+    background: var(--surface-200);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+}
+.trust-signal {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.8rem;
+    color: var(--text-600);
+    font-weight: 500;
+}
+.trust-signal svg {
+    color: var(--brand-accent);
+    flex-shrink: 0;
+}
+
 .product-stock-in {
     font-size: 0.75rem;
     background: #dcfce7;
@@ -874,6 +913,68 @@
     padding: 1.5rem;
     border-radius: 16px;
     font-size: 1rem;
+}
+
+.faq-section {
+    padding: 4rem 0;
+    border-top: 1px solid var(--border);
+}
+
+.faq-section h2 {
+    font-size: 2rem;
+    font-weight: 800;
+    text-align: center;
+    margin-bottom: 3rem;
+    color: var(--text-900);
+}
+
+.faq-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 1.5rem;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.faq-item {
+    background: var(--surface-100);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.5rem;
+    transition: border-color 0.2s ease;
+}
+
+.faq-item:hover {
+    border-color: var(--brand-accent);
+}
+
+.faq-item h4 {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--text-900);
+    margin-bottom: 0.5rem;
+}
+
+.faq-item p {
+    font-size: 0.9rem;
+    color: var(--text-600);
+    line-height: 1.6;
+}
+
+.faq-item a {
+    color: var(--brand-accent);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.faq-item a:hover {
+    text-decoration: underline;
+}
+
+@media (max-width: 768px) {
+    .faq-grid {
+        grid-template-columns: 1fr;
+    }
 }
 
 // ---------- components/product-card ----------

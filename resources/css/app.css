@@ -553,6 +553,53 @@ footer {
     font-size: 0.875rem;
 }
 
+.footer-trust-bar {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+    padding-bottom: 3rem;
+    margin-bottom: 3rem;
+    border-bottom: 1px solid var(--border);
+}
+
+@media (max-width: 768px) {
+    .footer-trust-bar {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .footer-trust-bar {
+        grid-template-columns: 1fr;
+    }
+}
+
+.footer-trust-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+}
+
+.footer-trust-item svg {
+    color: var(--brand-accent);
+    flex-shrink: 0;
+    margin-top: 2px;
+}
+
+.footer-trust-item strong {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--text-900);
+    margin-bottom: 0.15rem;
+}
+
+.footer-trust-item span {
+    font-size: 0.75rem;
+    color: var(--text-400);
+}
+
 /* ============================================================
    TOAST NOTIFICATIONS (moved from layouts/app.blade.php)
    ============================================================ */

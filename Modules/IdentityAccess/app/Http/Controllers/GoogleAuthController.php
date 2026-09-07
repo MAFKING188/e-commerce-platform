@@ -84,6 +84,12 @@ class GoogleAuthController extends Controller
         Auth::login($user);
         $request->session()->regenerate();
 
-        return redirect()->intended('/');
+        $destination = match ($user->role) {
+            'admin'   => route('admin.dashboard'),
+            'partner' => route('partner.dashboard'),
+            default   => route('shop'),
+        };
+
+        return redirect()->intended($destination);
     }
 }

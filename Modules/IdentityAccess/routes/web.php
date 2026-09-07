@@ -13,6 +13,7 @@ Route::post('/verify-email/resend', [AuthController::class, 'resendVerifyEmail']
 
 Route::middleware('guest')->group(function () {
     Route::get('/login', fn() => view('identityaccess::auth.login'))->name('login');
+    Route::get('/join', fn() => view('identityaccess::auth.join'))->name('join');
     Route::get('/signup', fn() => view('identityaccess::auth.signup'))->name('signup');
     Route::get('/forgot-password', [PasswordResetController::class, 'showForgotForm'])->name('forgot-password');
     Route::post('/forgot-password', [PasswordResetController::class, 'sendResetLink'])->name('password.email')->middleware('throttle:5,1');

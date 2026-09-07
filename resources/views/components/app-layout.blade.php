@@ -47,7 +47,7 @@
 
         <div class="nav-menu" id="nav-menu">
             <div class="nav-links">
-                <a href="{{ route('home') }}">Discovery</a>
+                <a href="{{ route('shop') }}">Discovery</a>
                 <a href="{{ route('collection') }}">Collection</a>
                 <a href="{{ route('about') }}">Story</a>
                 <a href="{{ route('contact') }}">Support</a>
@@ -113,7 +113,7 @@
                     </div>
                 @else
                     <a href="{{ route('login') }}" class="btn btn-ghost">Member Login</a>
-                    <a href="{{ route('signup') }}" class="btn btn-primary">Join Now</a>
+                    <a href="{{ route('join') }}" class="btn btn-primary">Join Now</a>
                 @endauth
             </div>
         </div>
@@ -168,6 +168,36 @@
 
 <footer>
     <div class="container">
+        <div class="footer-trust-bar">
+            <div class="footer-trust-item">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                <div>
+                    <strong>Secure Payments</strong>
+                    <span>SSL encrypted checkout</span>
+                </div>
+            </div>
+            <div class="footer-trust-item">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                <div>
+                    <strong>Verified Artisans</strong>
+                    <span>Every seller is vetted</span>
+                </div>
+            </div>
+            <div class="footer-trust-item">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+                <div>
+                    <strong>Guaranteed Delivery</strong>
+                    <span>Full refund if not as described</span>
+                </div>
+            </div>
+            <div class="footer-trust-item">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                <div>
+                    <strong>24/7 Support</strong>
+                    <span>We're here to help</span>
+                </div>
+            </div>
+        </div>
         <div class="footer-content">
             <div class="footer-brand">
                 <a href="{{ route('home') }}" class="footer-logo">
