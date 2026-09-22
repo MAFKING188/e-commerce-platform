@@ -72,8 +72,8 @@
                     return;
                 }
 
-                if (file.size > 10 * 1024 * 1024) {
-                    alert('"' + file.name + '" exceeds 10MB limit.');
+                if (file.size > 2 * 1024 * 1024) {
+                    alert('"' + file.name + '" exceeds 2MB limit.');
                     return;
                 }
 
@@ -81,9 +81,14 @@
                 reader.onload = function (e) {
                     const wrapper = document.createElement('div');
                     wrapper.className = 'image-preview-item';
-                    wrapper.innerHTML =
-                        '<img src="' + e.target.result + '" alt="Preview">' +
-                        '<span class="image-preview-name">' + file.name + '</span>';
+                    const img = document.createElement('img');
+                    img.src = e.target.result;
+                    img.alt = 'Preview';
+                    const span = document.createElement('span');
+                    span.className = 'image-preview-name';
+                    span.textContent = file.name;
+                    wrapper.appendChild(img);
+                    wrapper.appendChild(span);
                     previewContainer.appendChild(wrapper);
                 };
                 reader.readAsDataURL(file);

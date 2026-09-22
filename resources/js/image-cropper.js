@@ -110,7 +110,13 @@ export function initImageCropper(options = {}) {
             reader.onload = function (e) {
                 const div = document.createElement('div');
                 div.className = 'image-preview-item';
-                div.innerHTML = '<img src="' + e.target.result + '"><span class="image-preview-name">' + file.name + '</span>';
+                const img = document.createElement('img');
+                img.src = e.target.result;
+                const span = document.createElement('span');
+                span.className = 'image-preview-name';
+                span.textContent = file.name;
+                div.appendChild(img);
+                div.appendChild(span);
                 previewContainer.appendChild(div);
             };
             reader.readAsDataURL(file);
