@@ -93,7 +93,7 @@
                         <div id="image-previews" class="image-previews"></div>
                         <div class="file-input-wrapper">
                             <span class="btn btn-ghost upload-btn">Select Assets</span>
-                            <input type="file" name="images[]" id="images" accept="image/*" capture="environment" multiple required>
+                            <input type="file" name="images[]" id="images" accept="image/*" multiple required>
                         </div>
                         <p class="upload-hint">High-resolution JPG or PNG recommended. Select one or more.</p>
                     </div>

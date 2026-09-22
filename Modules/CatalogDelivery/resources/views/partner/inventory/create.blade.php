@@ -93,7 +93,7 @@
         <div class="pc-field">
             <label for="images" class="pc-field__label">Product Narrative Visuals (JPEG/PNG)</label>
             <div id="image-previews" class="image-previews"></div>
-            <input type="file" name="images[]" id="images" accept="image/*" capture="environment" class="pc-field__input" multiple>
+            <input type="file" name="images[]" id="images" accept="image/*" class="pc-field__input" multiple>
             <p class="pc-field__hint">Select one or more images to build the product's visual story.</p>
         </div>
 

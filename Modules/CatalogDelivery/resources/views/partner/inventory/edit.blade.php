@@ -159,7 +159,7 @@
         <div class="pc-field">
             <label for="images" class="pc-field__label">Add More Narrative Visuals</label>
             <div id="image-previews" class="image-previews"></div>
-            <input type="file" name="images[]" id="images" accept="image/*" capture="environment" class="pc-field__input" multiple>
+            <input type="file" name="images[]" id="images" accept="image/*" class="pc-field__input" multiple>
         </div>
 
         <div class="inventory-form-actions">

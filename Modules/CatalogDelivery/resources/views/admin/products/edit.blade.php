@@ -152,7 +152,7 @@
                 <div class="form-group field-full">
                     <label class="form-label">Add Narrative Visuals</label>
                     <div id="image-previews" class="image-previews"></div>
-                    <input type="file" name="images[]" id="images" accept="image/*" capture="environment" class="auth-input editor-input-plain" multiple>
+                    <input type="file" name="images[]" id="images" accept="image/*" class="auth-input editor-input-plain" multiple>
                 </div>
             </div>
 
