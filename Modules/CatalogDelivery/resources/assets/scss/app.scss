@@ -1752,6 +1752,38 @@ textarea.form-control { min-height: 150px; resize: vertical; }
     font-size: 0.9rem;
 }
 
+// ---------- shared: image upload previews ----------
+.image-previews {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.image-preview-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    width: 80px;
+
+    img {
+        width: 80px;
+        height: 80px;
+        object-fit: cover;
+        border-radius: 8px;
+        border: 1px solid rgba(0, 0, 0, 0.1);
+    }
+}
+
+.image-preview-name {
+    font-size: 11px;
+    color: #666;
+    text-align: center;
+    word-break: break-all;
+    max-width: 80px;
+}
+
 // ---------- shared utilities ----------
 .align-right { text-align: right; }
 .no-resize { resize: none; }

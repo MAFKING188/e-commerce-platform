@@ -1,5 +1,44 @@
 @section('title', 'Curate New Piece | LUWI')
 
+@section('scripts')
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        const input = document.getElementById('images');
+        if (!input) return;
+
+        const previewContainer = document.getElementById('image-previews');
+
+        input.addEventListener('change', function () {
+            if (!previewContainer) return;
+            previewContainer.innerHTML = '';
+
+            Array.from(this.files).forEach(function (file, index) {
+                if (!file.type.startsWith('image/')) {
+                    alert('"' + file.name + '" is not an image.');
+                    return;
+                }
+
+                if (file.size > 10 * 1024 * 1024) {
+                    alert('"' + file.name + '" exceeds 10MB limit.');
+                    return;
+                }
+
+                const reader = new FileReader();
+                reader.onload = function (e) {
+                    const wrapper = document.createElement('div');
+                    wrapper.className = 'image-preview-item';
+                    wrapper.innerHTML =
+                        '<img src="' + e.target.result + '" alt="Preview">' +
+                        '<span class="image-preview-name">' + file.name + '</span>';
+                    previewContainer.appendChild(wrapper);
+                };
+                reader.readAsDataURL(file);
+            });
+        });
+    });
+</script>
+@endsection
+
 <x-app-layout>
 @include('partials.admin-nav')
 
@@ -51,9 +90,10 @@
                     <label class="form-label">Visual Narrative (Narrative Images)</label>
                     <div class="image-upload-zone">
                         <svg class="upload-icon" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M17 8l-5-5-5 5"/><path d="M12 3v12"/></svg>
+                        <div id="image-previews" class="image-previews"></div>
                         <div class="file-input-wrapper">
                             <span class="btn btn-ghost upload-btn">Select Assets</span>
-                            <input type="file" name="images[]" multiple required>
+                            <input type="file" name="images[]" id="images" accept="image/*" capture="environment" multiple required>
                         </div>
                         <p class="upload-hint">High-resolution JPG or PNG recommended. Select one or more.</p>
                     </div>

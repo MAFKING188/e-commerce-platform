@@ -2,6 +2,42 @@
 
 @section('scripts')
 @vite('resources/js/partner.js')
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        const input = document.getElementById('images');
+        if (!input) return;
+
+        const previewContainer = document.getElementById('image-previews');
+
+        input.addEventListener('change', function () {
+            if (!previewContainer) return;
+            previewContainer.innerHTML = '';
+
+            Array.from(this.files).forEach(function (file, index) {
+                if (!file.type.startsWith('image/')) {
+                    alert('"' + file.name + '" is not an image.');
+                    return;
+                }
+
+                if (file.size > 10 * 1024 * 1024) {
+                    alert('"' + file.name + '" exceeds 10MB limit.');
+                    return;
+                }
+
+                const reader = new FileReader();
+                reader.onload = function (e) {
+                    const wrapper = document.createElement('div');
+                    wrapper.className = 'image-preview-item';
+                    wrapper.innerHTML =
+                        '<img src="' + e.target.result + '" alt="Preview">' +
+                        '<span class="image-preview-name">' + file.name + '</span>';
+                    previewContainer.appendChild(wrapper);
+                };
+                reader.readAsDataURL(file);
+            });
+        });
+    });
+</script>
 @endsection
 
 <x-app-layout>
@@ -56,7 +92,8 @@
 
         <div class="pc-field">
             <label for="images" class="pc-field__label">Product Narrative Visuals (JPEG/PNG)</label>
-            <input type="file" name="images[]" id="images" class="pc-field__input" multiple>
+            <div id="image-previews" class="image-previews"></div>
+            <input type="file" name="images[]" id="images" accept="image/*" capture="environment" class="pc-field__input" multiple>
             <p class="pc-field__hint">Select one or more images to build the product's visual story.</p>
         </div>
 
