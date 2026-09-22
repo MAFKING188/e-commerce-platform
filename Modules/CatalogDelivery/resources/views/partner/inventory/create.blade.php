@@ -36,6 +36,15 @@
                 reader.readAsDataURL(file);
             });
         });
+
+        // Cropper: open a crop modal on selection (falls back to plain upload if unavailable)
+        if (document.getElementById('crop-modal')) {
+            import('{{ asset('build/assets/image-cropper.js') }}').then(function (mod) {
+                mod.initImageCropper({ aspectRatio: 1 });
+            }).catch(function () {
+                // Cropper not loaded — fall back to normal upload
+            });
+        }
     });
 </script>
 @endsection
@@ -95,6 +104,20 @@
             <div id="image-previews" class="image-previews"></div>
             <input type="file" name="images[]" id="images" accept="image/*" class="pc-field__input" multiple>
             <p class="pc-field__hint">Select one or more images to build the product's visual story.</p>
+
+            <div id="crop-modal" class="crop-modal">
+                <div class="crop-modal-content">
+                    <h3>Crop Image</h3>
+                    <p>Adjust the crop area, then click Confirm.</p>
+                    <div class="crop-image-wrapper">
+                        <img id="crop-canvas" src="" alt="Crop">
+                    </div>
+                    <div class="crop-modal-actions">
+                        <button type="button" id="crop-cancel" class="btn-secondary">Cancel</button>
+                        <button type="button" id="crop-confirm" class="btn-primary">Confirm &amp; Next</button>
+                    </div>
+                </div>
+            </div>
         </div>
 
         <div class="inventory-form-actions">

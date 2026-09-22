@@ -1784,6 +1784,78 @@ textarea.form-control { min-height: 150px; resize: vertical; }
     max-width: 80px;
 }
 
+// ---------- shared: image crop modal ----------
+.crop-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    background: rgba(0, 0, 0, 0.75);
+    align-items: center;
+    justify-content: center;
+
+    &.active {
+        display: flex;
+    }
+}
+
+.crop-modal-content {
+    background: #fff;
+    border-radius: 16px;
+    padding: 24px;
+    width: 90%;
+    max-width: 600px;
+    max-height: 90vh;
+    overflow-y: auto;
+
+    h3 {
+        margin: 0 0 4px;
+    }
+
+    p {
+        color: #666;
+        margin: 0 0 16px;
+        font-size: 14px;
+    }
+}
+
+.crop-image-wrapper {
+    max-height: 400px;
+    overflow: hidden;
+    border-radius: 8px;
+    margin-bottom: 16px;
+
+    img {
+        max-width: 100%;
+        display: block;
+    }
+}
+
+.crop-modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+
+    .btn-primary {
+        background: #1e40af;
+        color: #fff;
+        border: none;
+        padding: 10px 20px;
+        border-radius: 8px;
+        cursor: pointer;
+        font-weight: 600;
+    }
+
+    .btn-secondary {
+        background: #f3f4f6;
+        color: #374151;
+        border: none;
+        padding: 10px 20px;
+        border-radius: 8px;
+        cursor: pointer;
+    }
+}
+
 // ---------- shared utilities ----------
 .align-right { text-align: right; }
 .no-resize { resize: none; }

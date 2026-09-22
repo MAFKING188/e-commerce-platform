@@ -18,6 +18,7 @@ export default defineConfig(async () => {
                 input: [
                     'resources/css/app.css',
                     'resources/js/partner.js',
+                    'resources/js/image-cropper.js',
                     'resources/css/partner.css',
                     ...modulePaths,
                 ],
