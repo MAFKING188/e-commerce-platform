@@ -2,6 +2,7 @@
 
 @section('scripts')
 @vite('resources/js/partner.js')
+@vite('resources/js/image-cropper.js')
 <script>
     document.addEventListener('DOMContentLoaded', function () {
         const input = document.getElementById('images');
@@ -36,15 +37,6 @@
                 reader.readAsDataURL(file);
             });
         });
-
-        // Cropper: open a crop modal on selection (falls back to plain upload if unavailable)
-        if (document.getElementById('crop-modal')) {
-            import('{{ asset('build/assets/image-cropper.js') }}').then(function (mod) {
-                mod.initImageCropper({ aspectRatio: 1 });
-            }).catch(function () {
-                // Cropper not loaded — fall back to normal upload
-            });
-        }
     });
 </script>
 @endsection

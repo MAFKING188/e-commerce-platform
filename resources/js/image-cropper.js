@@ -31,9 +31,10 @@ export function initImageCropper(options = {}) {
 
     input.addEventListener('change', function () {
         pendingFiles = Array.from(this.files).filter(f => f.type.startsWith('image/'));
+        croppedBlobs.length = 0;
+        currentIndex = 0;
         if (pendingFiles.length === 0) return;
 
-        currentIndex = 0;
         openCropper();
     });
 
@@ -96,6 +97,8 @@ export function initImageCropper(options = {}) {
             modal.classList.remove('active');
             if (cropper) { cropper.destroy(); cropper = null; }
             input.value = '';
+            const previews = document.getElementById('image-previews');
+            if (previews) previews.innerHTML = '';
         });
     }
 
@@ -113,4 +116,16 @@ export function initImageCropper(options = {}) {
             reader.readAsDataURL(file);
         });
     }
+}
+
+function autoInit() {
+    if (document.getElementById('crop-modal')) {
+        initImageCropper({ aspectRatio: 1 });
+    }
+}
+
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', autoInit);
+} else {
+    autoInit();
 }
