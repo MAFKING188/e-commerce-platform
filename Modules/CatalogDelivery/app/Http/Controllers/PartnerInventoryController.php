@@ -5,6 +5,7 @@ namespace Modules\CatalogDelivery\Http\Controllers;
 use App\Http\Controllers\Controller;
 use Modules\CatalogDelivery\Services\CatalogCache;
 use Modules\CatalogDelivery\Services\ProductImageService;
+use Modules\CatalogDelivery\Services\ProductVariantService;
 use Modules\PartnerHub\Models\Partner;
 use Modules\CatalogDelivery\Models\Product;
 use Modules\CatalogDelivery\Models\Category;
@@ -102,6 +103,8 @@ class PartnerInventoryController extends Controller
             ]);
         }
 
+        ProductVariantService::sync($product, $request);
+
         CatalogCache::flush();
         return redirect()->route('partner.inventory.index')->with('success', 'Product added to inventory');
     }
@@ -135,6 +138,8 @@ class PartnerInventoryController extends Controller
                 ]);
             }
         }
+
+        ProductVariantService::sync($product, $request);
 
         CatalogCache::flush((int) $id);
         return redirect()->route('partner.inventory.index')->with('success', 'Product updated');

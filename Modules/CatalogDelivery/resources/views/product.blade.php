@@ -36,6 +36,19 @@
         @if($product->size)
             <span class="product-size">Size: {{ $product->size }}</span>
         @endif
+        @if($product->variants && $product->variants->count())
+        <div class="product-variants">
+            <h4>Available Options</h4>
+            <div class="variant-list">
+                @foreach($product->variants as $variant)
+                <span class="variant-tag {{ $variant->stock > 0 ? 'in-stock' : 'out-of-stock' }}">
+                    {{ $variant->display_name }}
+                    @if($variant->stock === 0) — Sold Out @endif
+                </span>
+                @endforeach
+            </div>
+        </div>
+        @endif
         <h1>{{ $product->name }}</h1>
         
         @if($product->stock > 0)

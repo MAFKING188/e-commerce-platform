@@ -5,6 +5,7 @@ namespace Modules\CatalogDelivery\Http\Controllers;
 use App\Http\Controllers\Controller;
 use Modules\CatalogDelivery\Services\CatalogCache;
 use Modules\CatalogDelivery\Services\ProductImageService;
+use Modules\CatalogDelivery\Services\ProductVariantService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 use Modules\CatalogDelivery\Models\Category;
@@ -51,6 +52,8 @@ class ProductController extends Controller
             ]);
         }
 
+        ProductVariantService::sync($product, $request);
+
         CatalogCache::flush();
         return redirect()->route('admin.products.index')->with('success', 'Product created successfully');
     }
@@ -81,6 +84,8 @@ class ProductController extends Controller
                 ]);
             }
         }
+
+        ProductVariantService::sync($product, $request);
 
         CatalogCache::flush((int) $id);
         return redirect()->route('admin.products.index')->with('success', 'Product updated');

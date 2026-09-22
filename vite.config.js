@@ -19,6 +19,7 @@ export default defineConfig(async () => {
                     'resources/css/app.css',
                     'resources/js/partner.js',
                     'resources/js/image-cropper.js',
+                    'resources/js/variant-chips.js',
                     'resources/css/partner.css',
                     ...modulePaths,
                 ],

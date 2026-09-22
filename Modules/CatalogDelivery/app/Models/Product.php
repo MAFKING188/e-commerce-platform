@@ -7,7 +7,9 @@ use Modules\MarketplacePipeline\Models\OrderItem;
 use Modules\PartnerHub\Models\Partner;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Modules\CatalogDelivery\Database\Factories\ProductFactory;
+use Modules\CatalogDelivery\Models\ProductVariant;
 
 class Product extends Model
 {
@@ -70,6 +72,11 @@ class Product extends Model
     public function images()
     {
         return $this->hasMany(ProductImage::class);
+    }
+
+    public function variants(): HasMany
+    {
+        return $this->hasMany(ProductVariant::class);
     }
 
     public function reviews()

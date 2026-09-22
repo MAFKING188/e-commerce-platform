@@ -3,6 +3,7 @@
 <script src="https://cdn.jsdelivr.net/npm/sortablejs@1.15.0/Sortable.min.js"></script>
 
 @section('scripts')
+@vite('resources/js/variant-chips.js')
 <script>
     document.addEventListener('DOMContentLoaded', function() {
         const el = document.getElementById('media-gallery');
@@ -128,6 +129,42 @@
                 <div class="form-group">
                     <label class="form-label">Stock Level</label>
                     <input type="number" name="stock" class="auth-input" value="{{ old('stock', $product->stock) }}" required>
+                </div>
+
+                <div class="form-group field-full">
+                    <label class="form-label">Colors &amp; Sizes</label>
+
+                    <div class="variant-selector">
+                        <label class="variant-label">Colors</label>
+                        <div class="variant-chips" id="color-chips">
+                            <button type="button" class="variant-chip" data-value="Red">Red</button>
+                            <button type="button" class="variant-chip" data-value="Blue">Blue</button>
+                            <button type="button" class="variant-chip" data-value="Green">Green</button>
+                            <button type="button" class="variant-chip" data-value="Black">Black</button>
+                            <button type="button" class="variant-chip" data-value="White">White</button>
+                            <input type="text" class="variant-custom-input" placeholder="+ Custom" id="custom-color-input" maxlength="50">
+                        </div>
+                        <input type="hidden" name="variant_colors" id="selected-colors" value="{{ json_encode($product->variants->pluck('color')->filter()->unique()->values()) }}">
+                    </div>
+
+                    <div class="variant-selector">
+                        <label class="variant-label">Sizes</label>
+                        <div class="variant-chips" id="size-chips">
+                            <button type="button" class="variant-chip" data-value="XS">XS</button>
+                            <button type="button" class="variant-chip" data-value="S">S</button>
+                            <button type="button" class="variant-chip" data-value="M">M</button>
+                            <button type="button" class="variant-chip" data-value="L">L</button>
+                            <button type="button" class="variant-chip" data-value="XL">XL</button>
+                            <button type="button" class="variant-chip" data-value="XXL">XXL</button>
+                            <input type="text" class="variant-custom-input" placeholder="+ Custom" id="custom-size-input" maxlength="20">
+                        </div>
+                        <input type="hidden" name="variant_sizes" id="selected-sizes" value="{{ json_encode($product->variants->pluck('size')->filter()->unique()->values()) }}">
+                    </div>
+
+                    <div class="variant-selector">
+                        <label class="variant-label" for="variant_stock">Stock per Variant</label>
+                        <input type="number" name="variant_stock" id="variant_stock" class="auth-input" min="0" value="{{ old('variant_stock', $product->variants->first()?->stock ?? $product->stock) }}">
+                    </div>
                 </div>
 
                 <div class="form-group field-full">

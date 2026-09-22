@@ -3,6 +3,7 @@
 @section('scripts')
 @vite('resources/js/partner.js')
 @vite('resources/js/image-cropper.js')
+@vite('resources/js/variant-chips.js')
 <script>
     document.addEventListener('DOMContentLoaded', function () {
         const input = document.getElementById('images');
@@ -71,6 +72,42 @@
                 <label for="stock" class="pc-field__label">Initial Stock</label>
                 <input type="number" name="stock" id="stock" class="pc-field__input {{ $errors->has('stock') ? 'pc-field__input--invalid' : '' }}" placeholder="0" value="{{ old('stock') }}" required>
                 @error('stock')<p class="pc-field__error">{{ $message }}</p>@enderror
+            </div>
+        </div>
+
+        <div class="pc-field">
+            <label class="pc-field__label">Colors &amp; Sizes</label>
+
+            <div class="variant-selector">
+                <label class="variant-label">Colors</label>
+                <div class="variant-chips" id="color-chips">
+                    <button type="button" class="variant-chip" data-value="Red">Red</button>
+                    <button type="button" class="variant-chip" data-value="Blue">Blue</button>
+                    <button type="button" class="variant-chip" data-value="Green">Green</button>
+                    <button type="button" class="variant-chip" data-value="Black">Black</button>
+                    <button type="button" class="variant-chip" data-value="White">White</button>
+                    <input type="text" class="variant-custom-input" placeholder="+ Custom" id="custom-color-input" maxlength="50">
+                </div>
+                <input type="hidden" name="variant_colors" id="selected-colors" value="[]">
+            </div>
+
+            <div class="variant-selector">
+                <label class="variant-label">Sizes</label>
+                <div class="variant-chips" id="size-chips">
+                    <button type="button" class="variant-chip" data-value="XS">XS</button>
+                    <button type="button" class="variant-chip" data-value="S">S</button>
+                    <button type="button" class="variant-chip" data-value="M">M</button>
+                    <button type="button" class="variant-chip" data-value="L">L</button>
+                    <button type="button" class="variant-chip" data-value="XL">XL</button>
+                    <button type="button" class="variant-chip" data-value="XXL">XXL</button>
+                    <input type="text" class="variant-custom-input" placeholder="+ Custom" id="custom-size-input" maxlength="20">
+                </div>
+                <input type="hidden" name="variant_sizes" id="selected-sizes" value="[]">
+            </div>
+
+            <div class="variant-selector">
+                <label class="variant-label" for="variant_stock">Stock per Variant</label>
+                <input type="number" name="variant_stock" id="variant_stock" class="pc-field__input" min="0" value="{{ old('variant_stock', old('stock', 0)) }}">
             </div>
         </div>
 
