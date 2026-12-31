@@ -4,6 +4,16 @@
 
 SmartShop is a high-fidelity, production-grade e-commerce platform designed for luxury artisans and curators. It features a sophisticated multi-role architecture, automated financial settlements, and a data-driven intelligence suite.
 
+## Screenshots
+
+| Storefront | Archive collection |
+| --- | --- |
+| ![SmartShop storefront](docs/screenshots/01-home.png) | ![Archive collection](docs/screenshots/02-shop.png) |
+
+| Product detail | Shopping cart |
+| --- | --- |
+| ![Product detail](docs/screenshots/03-product.png) | ![Shopping cart](docs/screenshots/04-cart.png) |
+
 ## 🚀 Core Features
 
 ### 1. Autonomous Partner Ecosystem
